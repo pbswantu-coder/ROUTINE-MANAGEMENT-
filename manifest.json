@@ -1,0 +1,9 @@
+{
+"name":"School Routine Manager",
+"short_name":"Routine",
+"display":"standalone",
+"start_url":"./",
+"background_color":"#1565c0",
+"theme_color":"#1565c0",
+"icons":[]
+}
