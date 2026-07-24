@@ -1,4 +1,5 @@
 const CONFIG = {
+
   school: {
     name: "",
     code: "",
@@ -30,6 +31,7 @@ const CONFIG = {
     "A","B","C","D","E",
     "F","G","H","I","J"
   ]
+
 };
 
 window.CONFIG = CONFIG;
