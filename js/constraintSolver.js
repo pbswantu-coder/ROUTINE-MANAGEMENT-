@@ -1,45 +1,58 @@
-const ConstraintSolver={
+const ConstraintSolver = {
 
-findEligibleTeachers(className,subject){
+assignTeacher(className, subject){
 
-return TeacherManager.teachers.filter(t=>{
+    const teachers = TeacherManager.teachers.filter(t=>{
 
-if(!(t.allowedClasses||[]).includes(className))
-return false;
+        if(!(t.allowedClasses || []).includes(className))
+            return false;
 
-if(
-t.mainSubject!==subject &&
-!(t.additionalSubjects||[]).includes(subject)
-)
-return false;
+        if(
+            t.mainSubject !== subject &&
+            !(t.additionalSubjects || []).includes(subject)
+        )
+            return false;
 
-if(!WorkloadManager.canAssign(t.id))
-return false;
+        if(window.WorkloadManager &&
+           !WorkloadManager.canAssign(t.id))
+            return false;
 
-return true;
+        return true;
+    });
 
-});
 
+    if(teachers.length === 0)
+        return null;
+
+
+    return teachers[0];
 },
 
-assignTeacher(className,subject){
 
-const teachers=this.findEligibleTeachers(
-className,
-subject
-);
+canAssign(schedule,item){
 
-if(teachers.length===0)
-return null;
+    if(!schedule || !item)
+        return false;
 
-const teacher=teachers[0];
+    return !schedule.some(slot =>
+        slot.day===item.day &&
+        slot.period===item.period &&
+        (
+          slot.teacherId===item.teacherId ||
+          (
+            slot.className===item.className &&
+            slot.section===item.section
+          )
+        )
+    );
+},
 
-WorkloadManager.assign(teacher.id);
 
-return teacher;
-
+validateRoutine(schedule){
+    return [];
 }
 
 };
+
 
 window.ConstraintSolver=ConstraintSolver;
